@@ -141,34 +141,69 @@
                 </div>
 
                 <div class="sidebar-menu">
-                    <a href="{{ route('dashboard') }}"
-                        class="sidebar-link {{ request()->routeIs('dashboard') ? 'active' : '' }}">
-                        <i class="fas fa-home"></i> Dashboard
-                    </a>
-                    <a href="{{ route('users') }}"
-                        class="sidebar-link {{ request()->routeIs('users') ? 'active' : '' }}">
-                        <i class="fas fa-user"></i> Users
-                    </a>
-                    <a href="{{ route('categories') }}"
-                        class="sidebar-link {{ request()->routeIs('categories') ? 'active' : '' }}">
-                        <i class="fas fa-list"></i> Category
-                    </a>
-                    <a href="{{ route('questions.index') }}"
-                        class="sidebar-link {{ request()->routeIs('questions.index') ? 'active' : '' }}">
-                        <i class="fas fa-question-circle"></i> Questions
-                    </a>
-                    <a href="#" class="sidebar-link">
-                        <i class="fas fa-chart-bar"></i> Reports
-                    </a>
+                   @auth
+        {{-- ADMIN --}}
+        @if(auth()->user()->role === 'admin')
 
-                    <a href="#" class="sidebar-link"
-                        onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
-                        <i class="fas fa-sign-out-alt"></i> Logout
-                    </a>
+            <a href="{{ route('dashboard') }}"
+               class="sidebar-link {{ request()->routeIs('dashboard') ? 'active' : '' }}">
+                <i class="fas fa-home"></i> Dashboard
+            </a>
 
-                    <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display: none;">
-                        @csrf
-                    </form>
+
+
+            <a href="{{ route('questions.index') }}"
+               class="sidebar-link {{ request()->routeIs('questions.index') ? 'active' : '' }}">
+                <i class="fas fa-question-circle"></i> Questions
+            </a>
+
+            <a href="{{ route('reports') }}"
+               class="sidebar-link {{ request()->routeIs('reports') ? 'active' : '' }}">
+                <i class="fas fa-chart-bar"></i> Reports
+            </a>
+
+        {{-- SUPERADMIN --}}
+        @elseif(auth()->user()->role === 'superadmin')
+
+            <a href="{{ route('dashboard') }}"
+               class="sidebar-link {{ request()->routeIs('dashboard') ? 'active' : '' }}">
+                <i class="fas fa-home"></i> Dashboard
+            </a>
+
+            <a href="{{ route('users') }}"
+               class="sidebar-link {{ request()->routeIs('users') ? 'active' : '' }}">
+                <i class="fas fa-user"></i> Manage Users
+            </a>
+
+            <a href="{{ route('categories') }}"
+               class="sidebar-link {{ request()->routeIs('categories') ? 'active' : '' }}">
+                <i class="fas fa-list"></i> Category
+            </a>
+
+            <a href="{{ route('questions.index') }}"
+               class="sidebar-link {{ request()->routeIs('questions.index') ? 'active' : '' }}">
+                <i class="fas fa-question-circle"></i> Questions
+            </a>
+
+            <a href="{{ route('reports') }}"
+               class="sidebar-link {{ request()->routeIs('reports') ? 'active' : '' }}">
+                <i class="fas fa-chart-bar"></i> Reports
+            </a>
+
+        @endif
+    @endauth
+
+    {{-- LOGOUT (VISIBLE TO ALL LOGGED-IN USERS) --}}
+    @auth
+        <a href="#" class="sidebar-link"
+           onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
+            <i class="fas fa-sign-out-alt"></i> Logout
+        </a>
+
+        <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display: none;">
+            @csrf
+        </form>
+    @endauth
                 </div>
 
 
@@ -200,107 +235,107 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 
     <!-- DataTables JS -->
-<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
-<script src="https://cdn.datatables.net/buttons/2.4.1/js/dataTables.buttons.min.js"></script>
-<script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.print.min.js"></script>
-<script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.html5.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.36/pdfmake.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.36/vfs_fonts.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.4.1/js/dataTables.buttons.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.print.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.html5.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.36/pdfmake.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.36/vfs_fonts.js"></script>
 
-<script>
-    $(document).ready(function () {
-        $('#questionsTable').DataTable({
-            dom: '<"d-flex justify-content-between align-items-center mb-3"lBf>rt<"bottom mt-3"ip>',
-            buttons: [
-                {
-                    extend: 'copy',
-                    text: 'Copy',
-                    className: 'btn btn-sm',
-                    titleAttr: 'Copy Table',
-                    init: function (api, node, config) {
-                        $(node).css({
-                            backgroundColor: '#6c757d',
-                            color: '#fff',
-                            border: 'none',
-                            padding: '5px 10px',
-                            borderRadius: '4px',
-                            marginRight: '5px',
-                            cursor: 'pointer'
-                        });
+    <script>
+        $(document).ready(function () {
+            $('#questionsTable').DataTable({
+                dom: '<"d-flex justify-content-between align-items-center mb-3"lBf>rt<"bottom mt-3"ip>',
+                buttons: [
+                    {
+                        extend: 'copy',
+                        text: 'Copy',
+                        className: 'btn btn-sm',
+                        titleAttr: 'Copy Table',
+                        init: function (api, node, config) {
+                            $(node).css({
+                                backgroundColor: '#6c757d',
+                                color: '#fff',
+                                border: 'none',
+                                padding: '5px 10px',
+                                borderRadius: '4px',
+                                marginRight: '5px',
+                                cursor: 'pointer'
+                            });
+                        }
+                    },
+                    {
+                        extend: 'csv',
+                        text: 'CSV',
+                        className: 'btn btn-sm',
+                        init: function (api, node, config) {
+                            $(node).css({
+                                backgroundColor: '#198754',
+                                color: '#fff',
+                                border: 'none',
+                                padding: '5px 10px',
+                                borderRadius: '4px',
+                                marginRight: '5px',
+                                cursor: 'pointer'
+                            });
+                        }
+                    },
+                    {
+                        extend: 'excel',
+                        text: 'Excel',
+                        className: 'btn btn-sm',
+                        init: function (api, node, config) {
+                            $(node).css({
+                                backgroundColor: '#0d6efd',
+                                color: '#fff',
+                                border: 'none',
+                                padding: '5px 10px',
+                                borderRadius: '4px',
+                                marginRight: '5px',
+                                cursor: 'pointer'
+                            });
+                        }
+                    },
+                    {
+                        extend: 'pdf',
+                        text: 'PDF',
+                        className: 'btn btn-sm',
+                        init: function (api, node, config) {
+                            $(node).css({
+                                backgroundColor: '#dc3545',
+                                color: '#fff',
+                                border: 'none',
+                                padding: '5px 10px',
+                                borderRadius: '4px',
+                                marginRight: '5px',
+                                cursor: 'pointer'
+                            });
+                        }
+                    },
+                    {
+                        extend: 'print',
+                        text: 'Print',
+                        className: 'btn btn-sm',
+                        init: function (api, node, config) {
+                            $(node).css({
+                                backgroundColor: '#0dcaf0',
+                                color: '#000',
+                                border: 'none',
+                                padding: '5px 10px',
+                                borderRadius: '4px',
+                                cursor: 'pointer'
+                            });
+                        }
                     }
-                },
-                {
-                    extend: 'csv',
-                    text: 'CSV',
-                    className: 'btn btn-sm',
-                    init: function (api, node, config) {
-                        $(node).css({
-                            backgroundColor: '#198754',
-                            color: '#fff',
-                            border: 'none',
-                            padding: '5px 10px',
-                            borderRadius: '4px',
-                            marginRight: '5px',
-                            cursor: 'pointer'
-                        });
-                    }
-                },
-                {
-                    extend: 'excel',
-                    text: 'Excel',
-                    className: 'btn btn-sm',
-                    init: function (api, node, config) {
-                        $(node).css({
-                            backgroundColor: '#0d6efd',
-                            color: '#fff',
-                            border: 'none',
-                            padding: '5px 10px',
-                            borderRadius: '4px',
-                            marginRight: '5px',
-                            cursor: 'pointer'
-                        });
-                    }
-                },
-                {
-                    extend: 'pdf',
-                    text: 'PDF',
-                    className: 'btn btn-sm',
-                    init: function (api, node, config) {
-                        $(node).css({
-                            backgroundColor: '#dc3545',
-                            color: '#fff',
-                            border: 'none',
-                            padding: '5px 10px',
-                            borderRadius: '4px',
-                            marginRight: '5px',
-                            cursor: 'pointer'
-                        });
-                    }
-                },
-                {
-                    extend: 'print',
-                    text: 'Print',
-                    className: 'btn btn-sm',
-                    init: function (api, node, config) {
-                        $(node).css({
-                            backgroundColor: '#0dcaf0',
-                            color: '#000',
-                            border: 'none',
-                            padding: '5px 10px',
-                            borderRadius: '4px',
-                            cursor: 'pointer'
-                        });
-                    }
-                }
-            ],
-            responsive: true,
-            scrollX: true,
-           order: [[0, 'asc']]
+                ],
+                responsive: true,
+                scrollX: true,
+                order: [[0, 'asc']]
 
+            });
         });
-    });
-</script>
+    </script>
 
 
 </body>

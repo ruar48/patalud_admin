@@ -6,6 +6,8 @@ use App\Http\Controllers\Users\UserController;
 use App\Http\Controllers\Dashboard\DashboardController;
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Question\QuestionController;
+use App\Http\Controllers\Report\ReportController;
+
     Route::get('/', function () {
         return view('login');
     });
@@ -53,4 +55,9 @@ use App\Http\Controllers\Question\QuestionController;
     Route::put('/questions/{question}', 'update')->name('questions.update');
     Route::delete('/questions/{question}', 'destroy')->name('questions.destroy');
 
+    Route::post('questions/import', 'import')->name('questions.import');
+
     });
+
+Route::get('/reports', [ReportController::class, 'index'])->name('reports');
+Route::get('/admin/report/download', [ReportController::class, 'download'])->name('report.download');

@@ -2,98 +2,132 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Login Page</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monster School Login</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
   <style>
-    .login-wrapper {
-      min-height: 100vh;
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      background: url('{{ asset('assets/AsanSur.png') }}') center/cover no-repeat fixed;
       display: flex;
-      align-items: center;
       justify-content: center;
+      align-items: center;
+      font-family: 'Poppins', sans-serif;
+background-size: 100% 100%;
+
     }
-    .login-box {
-      display: flex;
-      flex-direction: row;
-      box-shadow: 0 0 30px rgba(0,0,0,0.1);
-      border-radius: 12px;
-      overflow: hidden;
-      max-width: 900px;
+
+    .login-panel {
+      width: 450px;
+      background: rgba(128,27,3,0.65);
+      border-radius: 30px;
+      padding: 30px;
+      box-shadow: 0 0 25px rgba(0,0,0,0.6);
+      text-align: center;
+    }
+
+    .login-title {
+      color: #fff;
+      font-size: 28px;
+      margin-bottom: 25px;
+      font-weight: 600;
+    }
+
+    .input-box {
+      background: #f39c12;
+      border: 3px solid #d35400;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      padding: 0;
+    }
+
+    .input-box input {
+      background: transparent;
+      border: none;
+      outline: none;
       width: 100%;
+      padding: 12px 15px;
+      color: #2c3e50;
+      font-weight: 600;
     }
-    .login-form {
-      padding: 40px;
-      background-color: #fff;
-      width: 50%;
+
+    .btn-login {
+      background: #3b4cca;
+      border: 3px solid #1e2a99;
+      color: #fff;
+      width: 100%;
+      padding: 10px;
+      font-size: 18px;
+      font-weight: 600;
+      border-radius: 8px;
+      margin-top: 10px;
     }
-    .carousel-container {
-      width: 50%;
-    }
-    .carousel-img {
+
+    .monster-container {
+      position: absolute;
+      width: 100%;
       height: 100%;
-      object-fit: cover;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+    }
+
+    .monster-left {
+      position: absolute;
+      left: 50px;
+      bottom: 40px;
+      height: 280px;
+    }
+
+    .monster-right {
+      position: absolute;
+      right: 40px;
+      bottom: 30px;
+      height: 300px;
+    }
+
+    .school-sign {
+      position: absolute;
+      top: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 420px;
     }
   </style>
 </head>
 <body>
-  <div class="container-fluid login-wrapper">
-    <div class="login-box">
-      <!-- Left: Login Form -->
-      <div class="login-form">
-        <h2 class="mb-4 text-center">Login</h2>
-        <form method="POST" action="{{ url('/login') }}">
-            @csrf
-            <div class="mb-3">
-                <label for="email" class="form-label">Email address</label>
-                <input type="email" class="form-control" id="email" name="email" value="{{ old('email') }}" placeholder="Enter email">
-                @error('email')
-                    <div class="text-danger">{{ $message }}</div>
-                @enderror
-            </div>
-            <div class="mb-3">
-                <label for="password" class="form-label">Password</label>
-                <input type="password" class="form-control" id="password" name="password" placeholder="Password">
-                @error('password')
-                    <div class="text-danger">{{ $message }}</div>
-                @enderror
-            </div>
-            @if (session('error'))
-                <div class="alert alert-danger">
-                    {{ session('error') }}
-                </div>
-            @endif
-            <div class="mb-3 form-check">
-                <input type="checkbox" class="form-check-input" id="remember" name="remember">
-                <label class="form-check-label" for="remember">Remember me</label>
-            </div>
-            <button type="submit" class="btn btn-primary w-100">Login</button>
-        </form>
 
+
+
+  <!-- Login box -->
+  <div class="login-panel">
+    <div class="login-title">Login</div>
+
+    <form method="POST" action="{{ url('/login') }}">
+      @csrf
+
+      <div class="input-box">
+        <input type="email" name="email" placeholder="Email" value="{{ old('email') }}" />
+      </div>
+      @error('email')<div class="text-danger">{{ $message }}</div>@enderror
+
+      <div class="input-box">
+        <input type="password" name="password" placeholder="Password" />
+      </div>
+      @error('password')<div class="text-danger">{{ $message }}</div>@enderror
+
+      @if(session('error'))
+        <div class="alert alert-danger mt-2">{{ session('error') }}</div>
+      @endif
+
+      <div class="text-start text-white mt-2 mb-3">
+        <input type="checkbox" name="remember" /> Remember me
       </div>
 
-      <!-- Right: Carousel (Matching Height) -->
-      <div class="carousel-container">
-        <div id="loginCarousel" class="carousel slide h-100" data-bs-ride="carousel" data-bs-interval="3000">
-          <div class="carousel-inner h-100">
-            <div class="carousel-item active h-100">
-              <img src="https://wallpaperaccess.com/full/4723250.jpg" class="d-block w-100 carousel-img" alt="Slide 1">
-            </div>
-            <div class="carousel-item h-100">
-              <img src="https://wallpaperaccess.com/full/4723250.jpg" class="d-block w-100 carousel-img" alt="Slide 2">
-            </div>
-            <div class="carousel-item h-100">
-              <img src="https://wallpaperaccess.com/full/4723250.jpg" class="d-block w-100 carousel-img" alt="Slide 3">
-            </div>
-          </div>
-          <button class="carousel-control-prev" type="button" data-bs-target="#loginCarousel" data-bs-slide="prev">
-            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-          </button>
-          <button class="carousel-control-next" type="button" data-bs-target="#loginCarousel" data-bs-slide="next">
-            <span class="carousel-control-next-icon" aria-hidden="true"></span>
-          </button>
-        </div>
-      </div>
-    </div>
+      <button class="btn-login">Submit</button>
+    </form>
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>

@@ -13,4 +13,16 @@ class UnlockedLevel extends Model
         'stars',
         'points',
     ];
+
+    // In UnlockedLevel.php
+public function user()
+{
+    return $this->belongsTo(\App\Models\User::class);
+}
+
+public function categoryModel()
+{
+    return $this->belongsTo(\App\Models\Category::class, 'category');
+}
+
 }
